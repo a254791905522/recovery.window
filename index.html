@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recovery Window — Know your best effort window</title>
+    <meta name="description" content="Recovery Window is a free sports app that shows the best time today for mobility, walking, light strength, easy cardio, technique, or rest.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #1d2b78;
+            --navy-deep: #172258;
+            --ink: #1a2344;
+            --muted: #5c6b89;
+            --bg: #eef1f6;
+            --card: #ffffff;
+            --mint: #d9f6e6;
+            --mint-ink: #157a52;
+            --line: #e5e9f2;
+            --shadow: 0 18px 40px rgba(29, 43, 120, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background:
+                radial-gradient(ellipse 80% 50% at 100% -10%, rgba(184, 243, 214, 0.55), transparent 50%),
+                radial-gradient(ellipse 60% 40% at -10% 20%, rgba(196, 206, 255, 0.45), transparent 46%),
+                var(--bg);
+            color: var(--ink);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .spectrum {
+            height: 4px;
+            background: linear-gradient(90deg, #3ec6ff 0%, #3ddea0 42%, #f0b429 100%);
+        }
+
+        .nav {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 22px 24px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px 16px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            color: var(--navy);
+            letter-spacing: -0.03em;
+            text-decoration: none;
+            font-size: 1.02rem;
+        }
+
+        .brand-mark {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: radial-gradient(circle at 40% 40%, #2a3d92, #141c4a);
+            box-shadow: inset 0 0 0 2px rgba(120, 230, 190, 0.45);
+            position: relative;
+        }
+
+        .brand-mark::after {
+            content: "";
+            position: absolute;
+            inset: 8px;
+            border-radius: 50%;
+            border: 2px solid #b8f6d4;
+            border-right-color: #f0b429;
+        }
+
+        .nav a.quiet {
+            color: var(--navy);
+            font-weight: 700;
+            font-size: 0.92rem;
+            text-decoration: none;
+        }
+
+        .nav a.quiet:hover { text-decoration: underline; }
+
+        main {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 28px 24px 72px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 36px;
+            align-items: center;
+            margin-bottom: 54px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--mint);
+            color: var(--mint-ink);
+            font-weight: 700;
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 6px 12px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: clamp(2.3rem, 5vw, 3.6rem);
+            line-height: 1.05;
+            letter-spacing: -0.045em;
+            color: var(--navy);
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .lede {
+            font-size: 1.08rem;
+            color: var(--muted);
+            max-width: 38rem;
+            margin-bottom: 22px;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 26px;
+        }
+
+        .chip {
+            background: #fff;
+            border: 1px solid var(--line);
+            color: var(--navy);
+            border-radius: 999px;
+            padding: 7px 12px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .store {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--navy);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 800;
+            padding: 14px 22px;
+            border-radius: 999px;
+            box-shadow: 0 12px 24px rgba(29, 43, 120, 0.25);
+        }
+
+        .store:hover { background: var(--navy-deep); }
+
+        .store svg { flex: none; }
+
+        .panel {
+            background: linear-gradient(180deg, #24357f 0%, #1a2568 100%);
+            color: #fff;
+            border-radius: 28px;
+            padding: 26px 24px 22px;
+            box-shadow: var(--shadow);
+        }
+
+        .panel .kicker {
+            text-align: center;
+            letter-spacing: 0.16em;
+            font-size: 0.72rem;
+            font-weight: 700;
+            opacity: 0.75;
+            margin-bottom: 14px;
+        }
+
+        .gauge {
+            width: 168px;
+            height: 168px;
+            margin: 0 auto 14px;
+            position: relative;
+        }
+
+        .gauge svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+
+        .gauge-copy {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .gauge-copy strong {
+            font-size: 1.35rem;
+            letter-spacing: -0.04em;
+            line-height: 1.1;
+        }
+
+        .gauge-copy span {
+            color: #b7f3cf;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .panel p {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.82);
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+        }
+
+        .sample-note {
+            text-align: center;
+            font-size: 0.75rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.55);
+            margin-bottom: 12px;
+        }
+
+        .windows {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .window-card {
+            background: #e7f8ef;
+            color: var(--navy);
+            border-radius: 16px;
+            padding: 12px 12px 11px;
+        }
+
+        .window-card.soft {
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+        }
+
+        .window-card small {
+            display: block;
+            font-weight: 700;
+            font-size: 0.72rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            opacity: 0.7;
+            margin-bottom: 4px;
+        }
+
+        .window-card strong {
+            display: block;
+            font-size: 0.92rem;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+        }
+
+        section { margin-bottom: 48px; }
+
+        .section-title {
+            font-size: 1.7rem;
+            letter-spacing: -0.04em;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .section-lead {
+            color: var(--muted);
+            margin-bottom: 20px;
+            max-width: 40rem;
+        }
+
+        .questions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .questions li {
+            list-style: none;
+            background: var(--card);
+            border-radius: 18px;
+            padding: 16px 16px 16px 18px;
+            border-left: 4px solid #7dE7b8;
+            box-shadow: 0 8px 20px rgba(29, 43, 120, 0.04);
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 22px;
+            padding: 20px 18px 18px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+
+        .card h3 {
+            color: var(--navy);
+            font-size: 1.05rem;
+            letter-spacing: -0.03em;
+            margin: 10px 0 6px;
+        }
+
+        .card p { color: var(--muted); font-size: 0.94rem; }
+
+        .icon-blob {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            background: #eef2ff;
+            color: var(--navy);
+        }
+
+        .icon-blob.mint { background: var(--mint); color: var(--mint-ink); }
+
+        .who {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .who span {
+            background: #fff;
+            border-radius: 14px;
+            padding: 12px 14px;
+            font-weight: 700;
+            color: var(--navy);
+            box-shadow: 0 8px 18px rgba(29, 43, 120, 0.05);
+        }
+
+        .free-band {
+            display: flex;
+            justify-content: space-between;
+            gap: 24px;
+            align-items: center;
+            background: var(--card);
+            border-radius: 28px;
+            padding: 28px;
+            box-shadow: var(--shadow);
+        }
+
+        .free-band h2 {
+            color: var(--navy);
+            letter-spacing: -0.04em;
+            font-size: 1.6rem;
+            margin-bottom: 6px;
+        }
+
+        .free-band p { color: var(--muted); max-width: 36rem; }
+
+        footer {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 8px 24px 36px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            color: var(--muted);
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        footer a { color: var(--navy); text-decoration: none; font-weight: 800; }
+        footer a:hover { text-decoration: underline; }
+
+        a:focus-visible, .store:focus-visible {
+            outline: 3px solid #7dE7b8;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 860px) {
+            .hero, .questions, .grid, .free-band { grid-template-columns: 1fr; display: grid; }
+            .free-band { display: block; }
+            .free-band .store { margin-top: 16px; }
+        }
+
+        @media (max-width: 560px) {
+            .windows { grid-template-columns: 1fr; }
+            main { padding: 18px 16px 56px; }
+            .nav { padding: 16px 16px 0; }
+            h1, .section-title, .free-band h2 { overflow-wrap: break-word; }
+        }
+    </style>
+</head>
+<body>
+    <div class="spectrum" aria-hidden="true"></div>
+    <header class="nav">
+        <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true"></span>
+            Recovery Window
+        </a>
+        <a class="quiet" href="privacy.html">Privacy</a>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div>
+                <p class="eyebrow">Sports · Free · iPhone &amp; iPad</p>
+                <h1>Know your best effort window.</h1>
+                <p class="lede">Recovery Window helps you see when today is a better time for mobility, a walk, light strength, easy cardio, technique work, or rest. Readiness is the starting point. The useful part is the hour.</p>
+                <div class="chips">
+                    <span class="chip">Free</span>
+                    <span class="chip">Sports</span>
+                    <span class="chip">English</span>
+                    <span class="chip">Ages 4+</span>
+                    <span class="chip">iOS 26.4 or later</span>
+                </div>
+                <a class="store" href="https://apps.apple.com/us/app/recovery-window/id6762094456?uo=4" target="_blank" rel="noopener noreferrer">
+                    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="currentColor">
+                        <path d="M13.2 9.4c0-2 1.6-3 1.7-3.1-1-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7s-1.6-.7-2.7-.7c-1.4 0-2.7.8-3.4 2.1-1.5 2.5-.4 6.3 1 8.4.7 1 1.5 2.2 2.6 2.1 1 0 1.4-.7 2.7-.7s1.6.7 2.7.7 1.8-1 2.5-2c.8-1.1 1.1-2.2 1.1-2.3-.1 0-2.2-.8-2.3-3.6zM11.6 3.8c.6-.7 1-1.7.9-2.7-0.9 0-1.9.6-2.5 1.3-.6.6-1.1 1.6-.9 2.6 1 .1 1.9-.5 2.5-1.2z"/>
+                    </svg>
+                    Download on the App Store
+                </a>
+            </div>
+
+            <aside class="panel" aria-label="Example of a daily recovery view">
+                <p class="sample-note">Example view</p>
+                <p class="kicker">Current readiness</p>
+                <div class="gauge" aria-hidden="true">
+                    <svg viewBox="0 0 120 120">
+                        <circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="10"/>
+                        <circle cx="60" cy="60" r="48" fill="none" stroke="#b7f3cf" stroke-width="10" stroke-linecap="round" stroke-dasharray="226 302"/>
+                    </svg>
+                    <div class="gauge-copy">
+                        <strong>Open</strong>
+                        <span>Optimal</span>
+                    </div>
+                </div>
+                <p>A short walk can protect the day’s recovery better than staying still.</p>
+                <div class="windows">
+                    <div class="window-card">
+                        <small>Morning</small>
+                        <strong>Best for Walking</strong>
+                    </div>
+                    <div class="window-card soft">
+                        <small>Late morning</small>
+                        <strong>Easy Cardio</strong>
+                    </div>
+                    <div class="window-card soft">
+                        <small>Midday</small>
+                        <strong>Technique</strong>
+                    </div>
+                    <div class="window-card">
+                        <small>Evening</small>
+                        <strong>Better to Recover</strong>
+                    </div>
+                </div>
+            </aside>
+        </section>
+
+        <section>
+            <h2 class="section-title">Questions a score does not settle</h2>
+            <p class="section-lead">Recovery Window is built around the timing of useful effort, so a single train-or-rest label is only part of the day.</p>
+            <ul class="questions">
+                <li>When is mobility most useful today?</li>
+                <li>When is a short walk a better choice than full rest?</li>
+                <li>When does light strength fit better than cardio?</li>
+                <li>When should high intensity wait?</li>
+                <li>When is a small recovery action worth more than doing nothing?</li>
+                <li>Which hour is friendly for technique, and which hour is for recovering?</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 class="section-title">A day inside the app</h2>
+            <p class="section-lead">Open Today, read the next useful block, and keep a light record of what you actually did.</p>
+            <div class="grid">
+                <article class="card">
+                    <div class="icon-blob mint" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/></svg>
+                    </div>
+                    <h3>Daily dashboard</h3>
+                    <p>See the current recovery state, the next useful window, a suggested kind of effort, and one simple action.</p>
+                </article>
+                <article class="card">
+                    <div class="icon-blob" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18V6M10 18V10M16 18V8M22 18V4"/></svg>
+                    </div>
+                    <h3>Opportunity Map</h3>
+                    <p>Windows such as Best for Mobility, Best for Walking, Light Strength, Easy Cardio, Technique-Friendly, Better to Recover, and Avoid Intensity.</p>
+                </article>
+                <article class="card">
+                    <div class="icon-blob mint" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14c2-6 4-6 6 0s4 6 6 0 4-6 4 0"/></svg>
+                    </div>
+                    <h3>Friction forecast</h3>
+                    <p>Poor sleep, stress, or a long stretch of stillness can shrink the value of hard work. Light effort may return more on those days.</p>
+                </article>
+                <article class="card">
+                    <div class="icon-blob" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M7 7v10M17 9v6"/></svg>
+                    </div>
+                    <h3>Daily timeline</h3>
+                    <p>Move through the day and see useful movement blocks, quieter periods, and the action that fits each stretch.</p>
+                </article>
+                <article class="card">
+                    <div class="icon-blob mint" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M8 14l4-4 4 4"/><rect x="4" y="4" width="16" height="16" rx="3"/></svg>
+                    </div>
+                    <h3>Action log</h3>
+                    <p>Record a walk, mobility, breathwork, light cardio, technique, rest, or sleep support, with duration and how useful it felt.</p>
+                </article>
+                <article class="card">
+                    <div class="icon-blob" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16"/><path d="M8 15v-3M12 15V8M16 15v-5"/></svg>
+                    </div>
+                    <h3>History</h3>
+                    <p>Look back at how windows shift over time and which kinds of actions tend to suit you.</p>
+                </article>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Built for real training days</h2>
+            <p class="section-lead">Practical timing for people who want recovery guidance without a heavy, technical readout.</p>
+            <div class="who">
+                <span>Athletes</span>
+                <span>Fitness-focused training</span>
+                <span>Sleep, stress, and sessions in the same week</span>
+                <span>Smarter timing for movement</span>
+                <span>A lighter daily check-in</span>
+            </div>
+        </section>
+
+        <section class="free-band">
+            <div>
+                <h2>Fully free</h2>
+                <p>The essential recovery windows are part of the app, with no paywall around the guidance described here. English. Rated 4+. For iPhone and iPad on iOS 26.4 or later.</p>
+            </div>
+            <a class="store" href="https://apps.apple.com/us/app/recovery-window/id6762094456?uo=4" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+        </section>
+    </main>
+
+    <footer>
+        <a href="privacy.html">Privacy Policy</a>
+        <span>Recovery Window · © LOOWZ STUDIO</span>
+    </footer>
+</body>
+</html>

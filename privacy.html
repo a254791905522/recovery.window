@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — Recovery Window</title>
+    <meta name="description" content="Privacy policy for Recovery Window, a sports app that keeps recovery windows and action logs on your device.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #1d2b78;
+            --navy-deep: #172258;
+            --ink: #1a2344;
+            --muted: #5c6b89;
+            --bg: #eef1f6;
+            --card: #ffffff;
+            --mint: #d9f6e6;
+            --mint-ink: #157a52;
+            --line: #e5e9f2;
+            --shadow: 0 18px 40px rgba(29, 43, 120, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background:
+                radial-gradient(ellipse 70% 40% at 0% 0%, rgba(196, 206, 255, 0.45), transparent 50%),
+                linear-gradient(180deg, #f7f8fb 0%, var(--bg) 220px);
+            color: var(--ink);
+            min-height: 100vh;
+            line-height: 1.7;
+        }
+
+        .spectrum {
+            height: 4px;
+            background: linear-gradient(90deg, #3ec6ff 0%, #3ddea0 42%, #f0b429 100%);
+        }
+
+        .nav {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 22px 24px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px 16px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            color: var(--navy);
+            letter-spacing: -0.03em;
+            text-decoration: none;
+            font-size: 1.02rem;
+        }
+
+        .brand-mark {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: radial-gradient(circle at 40% 40%, #2a3d92, #141c4a);
+            box-shadow: inset 0 0 0 2px rgba(120, 230, 190, 0.45);
+            position: relative;
+        }
+
+        .brand-mark::after {
+            content: "";
+            position: absolute;
+            inset: 8px;
+            border-radius: 50%;
+            border: 2px solid #b8f6d4;
+            border-right-color: #f0b429;
+        }
+
+        .nav a.quiet {
+            color: var(--navy);
+            font-weight: 700;
+            font-size: 0.92rem;
+            text-decoration: none;
+        }
+
+        .nav a.quiet:hover { text-decoration: underline; }
+
+        main {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 28px 24px 72px;
+        }
+
+        .sheet {
+            background: var(--card);
+            border-radius: 28px;
+            box-shadow: var(--shadow);
+            padding: 36px 36px 12px;
+        }
+
+        .eyebrow {
+            color: var(--mint-ink);
+            background: var(--mint);
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 6px 12px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            font-size: clamp(1.9rem, 4vw, 2.6rem);
+            letter-spacing: -0.045em;
+            line-height: 1.12;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        .meta {
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 0.92rem;
+            margin-bottom: 18px;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 8px 0 28px;
+        }
+
+        .summary div {
+            background: #f4f6fb;
+            border-radius: 16px;
+            padding: 14px 14px 12px;
+        }
+
+        .summary strong {
+            display: block;
+            color: var(--navy);
+            letter-spacing: -0.03em;
+            font-size: 0.98rem;
+            margin-bottom: 4px;
+        }
+
+        .summary span {
+            color: var(--muted);
+            font-size: 0.86rem;
+        }
+
+        article {
+            padding: 22px 0 22px 0;
+            border-top: 1px solid var(--line);
+        }
+
+        article h2 {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            color: var(--navy);
+            font-size: 1.15rem;
+            letter-spacing: -0.03em;
+            margin-bottom: 10px;
+        }
+
+        article h2 em {
+            font-style: normal;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--mint-ink);
+            background: var(--mint);
+            border-radius: 999px;
+            padding: 3px 8px;
+            letter-spacing: 0.04em;
+        }
+
+        article p { color: #3c4868; margin-bottom: 10px; }
+        article p:last-child { margin-bottom: 0; }
+
+        article ul {
+            margin: 8px 0 12px;
+            padding: 0;
+            list-style: none;
+        }
+
+        article li {
+            position: relative;
+            padding-left: 18px;
+            margin-bottom: 8px;
+            color: #3c4868;
+        }
+
+        article li::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #3ddea0;
+            position: absolute;
+            left: 0;
+            top: 0.55em;
+        }
+
+        article a {
+            color: var(--navy);
+            font-weight: 700;
+        }
+
+        .callout {
+            margin-top: 8px;
+            background: linear-gradient(180deg, #24357f, #1b276c);
+            color: rgba(255, 255, 255, 0.9);
+            border-radius: 18px;
+            padding: 16px 16px 14px;
+        }
+
+        .callout strong { color: #fff; display: block; margin-bottom: 4px; }
+        .callout a { color: #d9f6e6; }
+
+        .back {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 22px 4px 8px;
+        }
+
+        .back a {
+            color: var(--navy);
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .back a:hover { text-decoration: underline; }
+
+        footer {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 0 24px 36px;
+            color: var(--muted);
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        a:focus-visible {
+            outline: 3px solid #7dE7b8;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 700px) {
+            .sheet { padding: 26px 18px 8px; border-radius: 22px; }
+            .summary { grid-template-columns: 1fr; }
+            main { padding: 20px 16px 56px; }
+            .nav { padding: 16px 16px 0; }
+            h1 { font-size: 1.7rem; }
+            footer { padding: 0 16px 28px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="spectrum" aria-hidden="true"></div>
+    <header class="nav">
+        <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true"></span>
+            Recovery Window
+        </a>
+        <a class="quiet" href="index.html">Overview</a>
+    </header>
+
+    <main>
+        <div class="sheet">
+            <p class="eyebrow">Privacy policy</p>
+            <h1>How Recovery Window handles information</h1>
+            <p class="meta">Effective November 30, 2026 · Sports app for iPhone and iPad</p>
+
+            <div class="summary">
+                <div>
+                    <strong>On this device</strong>
+                    <span>Windows, logs, and history stay with the app on your phone or tablet.</span>
+                </div>
+                <div>
+                    <strong>Store label</strong>
+                    <span>The App Store listing states that the developer does not collect data from this app.</span>
+                </div>
+                <div>
+                    <strong>No account</strong>
+                    <span>The core experience does not ask you to sign up, and it does not sell information.</span>
+                </div>
+            </div>
+
+            <article>
+                <h2><em>01</em> The product this notice covers</h2>
+                <p>This notice is only about <strong>Recovery Window</strong>, the sports app that turns a day’s recovery into practical time windows. It covers the iPhone and iPad app offered on the App Store. It does not describe any other product.</p>
+                <p>Recovery Window shows when mobility, walking, light strength, easy cardio, technique practice, or rest is the more useful choice. It also lets you log a small action and review earlier days. Those features are why any information exists in the app.</p>
+            </article>
+
+            <article>
+                <h2><em>02</em> What stays on your device</h2>
+                <p>Today, the Opportunity Map, the timeline, and History need a local record so the screen can open with your recent days intact. On the device, that record can include:</p>
+                <ul>
+                    <li>The recovery view and the effort windows shown for a day, including labels such as mobility, walking, light strength, easy cardio, technique, recover, or avoid intensity.</li>
+                    <li>Actions you choose to log, such as a walk, mobility, breathwork, light cardio, technique, rest, or sleep support.</li>
+                    <li>Details you attach to a log, such as duration, completion time, and how useful the action felt.</li>
+                    <li>The on-device history used to look back at windows and patterns.</li>
+                </ul>
+                <p>Those items exist so the app can function when you open it. This notice does not describe a cloud account, a public profile, or a copy of those logs sent to the publisher.</p>
+            </article>
+
+            <article>
+                <h2><em>03</em> The App Store privacy label</h2>
+                <p>On the Apple App Store, the privacy label for Recovery Window states that the developer does not collect data from this app. Read that label beside the product listing. It is the store disclosure for the shipped version.</p>
+                <p>If a later version changes what the app does with information, the App Store label and this page should be read together. When this page itself changes, the effective date at the top is updated.</p>
+            </article>
+
+            <article>
+                <h2><em>04</em> Practices this app is not built around</h2>
+                <p>Recovery Window does not ask you to create an account for the core experience. It does not sell personal information. It does not build an advertising profile. It does not ask for a home address, a phone number, or a personal site.</p>
+                <p>The guidance described on the product page — the daily window, the opportunity map, the timeline, logging, and history — is part of the free app. Essential features are not placed behind a paywall.</p>
+            </article>
+
+            <article>
+                <h2><em>05</em> Apple’s role when you install</h2>
+                <p>Downloading or updating Recovery Window is handled by Apple under Apple’s terms and privacy policy. The publisher of this app does not run the App Store, your Apple ID, or iOS settings such as Screen Time.</p>
+                <p>Apple’s privacy policy is published at <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">apple.com/legal/privacy</a>.</p>
+            </article>
+
+            <article>
+                <h2><em>06</em> How long local records last</h2>
+                <p>Logged actions and history remain in the app’s storage on the device until you delete that data through iOS, or until you delete Recovery Window. Removing the app removes the local store that travels with it.</p>
+                <p>This notice does not describe a separate archive held by the publisher. The App Store label states that the developer does not collect data from the app.</p>
+            </article>
+
+            <article>
+                <h2><em>07</em> Younger users</h2>
+                <p>The App Store age rating is 4+. Recovery Window is a sports timing tool. It is not a social product, and it is not designed to collect personal information from children. A parent or guardian can manage installation and device use with Apple’s Screen Time and Family Sharing controls.</p>
+            </article>
+
+            <article>
+                <h2><em>08</em> Choices you already have</h2>
+                <p>You choose whether to log an action, which kind of effort to record, and whether to keep using the app. You can stop at any time by leaving it unused or by deleting it. Because the experience is not built around an account, there is no publisher account to close.</p>
+            </article>
+
+            <article>
+                <h2><em>09</em> When this page changes</h2>
+                <p>A revised notice will carry a new effective date. The product listing on the App Store remains the place to check the privacy label attached to the version you install.</p>
+            </article>
+
+            <article>
+                <h2><em>10</em> Privacy questions</h2>
+                <p>Questions about this notice can be sent through the App Store product page for Recovery Window. This website does not publish a personal email address, a phone number, a home address, or another website.</p>
+                <div class="callout">
+                    <strong>Recovery Window on the App Store</strong>
+                    <a href="https://apps.apple.com/us/app/recovery-window/id6762094456?uo=4" target="_blank" rel="noopener noreferrer">apps.apple.com/us/app/recovery-window/id6762094456</a>
+                </div>
+            </article>
+
+            <div class="back">
+                <a href="index.html">Back to overview</a>
+                <a href="https://apps.apple.com/us/app/recovery-window/id6762094456?uo=4" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>Recovery Window · © LOOWZ STUDIO</footer>
+</body>
+</html>
